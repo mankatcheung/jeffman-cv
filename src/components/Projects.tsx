@@ -1,24 +1,30 @@
-import { ExternalLink, Github } from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
 import Section from './Section'
-import Tag from './Tag'
 import { projects } from '../data/projects'
 
 export default function Projects() {
+  const [lead, ...rest] = projects
   return (
     <Section id="projects" title="Projects">
-      <div className="grid gap-6 sm:grid-cols-2">
-        {projects.map((p) => (
-          <article key={p.name} className="flex flex-col rounded-xl border border-slate-200 p-5 dark:border-slate-800">
-            <h3 className="text-lg font-semibold">{p.name}</h3>
-            <p className="mt-2 flex-1 text-sm">{p.description}</p>
-            <div className="mt-3 flex flex-wrap gap-2">{p.tech.map((t) => <Tag key={t}>{t}</Tag>)}</div>
-            <div className="mt-4 flex gap-4 text-sm">
-              {p.repo && <a href={p.repo} className="inline-flex items-center gap-1 hover:underline"><Github size={14} /> Code</a>}
-              {p.demo && <a href={p.demo} className="inline-flex items-center gap-1 hover:underline"><ExternalLink size={14} /> Live</a>}
+      <article className="rounded-2xl border border-line bg-card p-6">
+        <h3 className="flex items-center gap-2 text-xl font-medium">
+          {lead.name}
+          {lead.demo && <a href={lead.demo} aria-label={`${lead.name} website`} className="text-muted transition-colors duration-150 hover:text-fg"><ArrowUpRight size={18} strokeWidth={1.5} /></a>}
+        </h3>
+        <p className="mt-3 max-w-2xl text-fg2">{lead.description}</p>
+        <p className="mt-4 font-mono text-xs leading-5 text-muted">{lead.tech.join(' · ')}</p>
+      </article>
+      <ul className="mt-8 divide-y divide-line border-y border-line">
+        {rest.map((p) => (
+          <li key={p.name} className="grid gap-1 py-4 lg:grid-cols-[240px_1fr] lg:gap-8">
+            <h3 className="font-medium">{p.name}</h3>
+            <div>
+              <p className="text-fg2">{p.description}</p>
+              <p className="mt-2 font-mono text-xs text-muted">{p.tech.join(' · ')}</p>
             </div>
-          </article>
+          </li>
         ))}
-      </div>
+      </ul>
     </Section>
   )
 }

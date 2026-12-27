@@ -1,18 +1,17 @@
 import Section from './Section'
-import Tag from './Tag'
 import { skills } from '../data/skills'
 
 export default function Skills() {
   return (
     <Section id="skills" title="Skills">
-      <div className="grid gap-6 sm:grid-cols-2">
+      <dl className="divide-y divide-line border-y border-line">
         {Object.entries(skills).map(([group, items]) => (
-          <div key={group}>
-            <h3 className="mb-2 font-semibold">{group}</h3>
-            <div className="flex flex-wrap gap-2">{items.map((s) => <Tag key={s}>{s}</Tag>)}</div>
+          <div key={group} className="grid gap-1 py-3 sm:grid-cols-[160px_1fr] sm:gap-8">
+            <dt className="text-sm text-muted">{group}</dt>
+            <dd>{items.join(', ')}</dd>
           </div>
         ))}
-      </div>
+      </dl>
     </Section>
   )
 }

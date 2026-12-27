@@ -4,9 +4,9 @@ import { profile } from '../data/profile'
 export default function Contact() {
   return (
     <Section id="contact" title="Contact">
-      <p>Want to work together or just say hi? Email me at{' '}
-        <a className="text-blue-600 underline dark:text-blue-400" href={`mailto:${profile.email}`}>{profile.email}</a>.
-      </p>
+      <p className="text-fg2">Email is the quickest way to reach me.</p>
+      <a href={`mailto:${profile.email}`} className="mt-3 inline-block font-display text-3xl tracking-[-0.02em] underline decoration-line underline-offset-8 transition-colors duration-150 hover:decoration-accent sm:text-5xl">{profile.email}</a>
+      <p className="mt-6 text-sm text-muted"><a href={profile.github} className="transition-colors duration-150 hover:text-fg">github.com/mankatcheung</a></p>
     </Section>
   )
 }
